@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'DM Sans', sans-serif; }
+  body { @apply bg-gray-100 text-gray-900; }
+}
+
+@layer components {
+  /* Glass card */
+  .glass {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.95);
+  }
+  .glass-hover {
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease;
+  }
+  .glass-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+  }
+
+  /* Nav link */
+  .nav-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #555;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    white-space: nowrap;
+    transition: color 180ms;
+    text-decoration: none;
+  }
+  .nav-link:hover { color: #0F2D5C; }
+  .nav-link.active { color: #0F2D5C; font-weight: 600; }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-brand text-white font-bold rounded-xl px-5 py-3 text-sm transition-all duration-150;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { @apply bg-brand-mid; transform: translateY(-1px); }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-white text-brand font-bold rounded-xl px-5 py-3 text-sm border border-brand/20 transition-all duration-150;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { @apply bg-brand/5; }
+
+  /* Form input */
+  .input {
+    @apply w-full px-3 py-2.5 border border-black/10 rounded-xl text-sm bg-white/90 outline-none transition-colors duration-150;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .input:focus { @apply border-brand; }
+
+  /* Eyebrow badge */
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 bg-brand/8 text-brand text-[10px] font-bold tracking-widest uppercase rounded-full px-3 py-1;
+  }
+
+  /* Section title */
+  .section-title { @apply text-xl font-bold text-gray-900 mb-1; }
+  .section-sub   { @apply text-sm text-gray-500 mb-5 leading-relaxed; }
+
+  /* Product image hover zoom */
+  .img-zoom { transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .img-zoom:hover { transform: scale(1.12); }
+}
+
+@layer utilities {
+  .bg-brand\/8 { background-color: rgba(15,45,92,0.08); }
+}
